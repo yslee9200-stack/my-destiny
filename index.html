@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>오늘의 운명 & MBTI</title>
+    <style>
+        :root { --primary: #6c5ce7; --bg: #f9f9fb; }
+        body { font-family: 'Apple SD Gothic Neo', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; width: 100%; max-width: 400px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: var(--primary); margin-bottom: 10px; }
+        input { width: 100%; padding: 15px; margin: 20px 0; border: 2px solid #eee; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #5b4cc4; }
+        #result { margin-top: 30px; display: none; text-align: left; padding: 20px; background: #f0edff; border-radius: 15px; }
+        .result-title { font-weight: bold; color: var(--primary); font-size: 1.2em; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .mbti-tag { display: inline-block; background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.9em; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🔮 나의 운명 확인</h1>
+    <p>생년월일을 입력하면 사주 기반 띠와<br>타고난 MBTI 성향을 분석합니다.</p>
+    
+    <input type="date" id="birthDate" value="2000-01-01">
+    <button onclick="analyzeFate()">나의 운명 확인하기</button>
+
+    <div id="result">
+        <div class="result-title">✨ 분석 결과</div>
+        <p id="zodiacResult"></p>
+        <p id="mbtiResult"></p>
+        <p id="advice" style="font-size: 0.9em; color: #666; margin-top: 15px;"></p>
+    </div>
+</div>
+
+<script>
+    function analyzeFate() {
+        const birth = document.getElementById('birthDate').value;
+        if (!birth) return alert("날짜를 선택해주세요!");
+
+        const date = new Date(birth);
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const day = date.getDate();
+
+        // 1. 12지신(사주 띠) 계산 로직
+        const animals = ["원숭이", "닭", "개", "돼지", "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양"];
+        const zodiac = animals[year % 12];
+
+        // 2. 가상 MBTI 매칭 알고리즘 (날짜 숫자를 조합한 가상 로직)
+        // MBTI는 원래 설문 기반이지만, 앱의 재미를 위해 생일 숫자로 조합합니다.
+        const mbtiList = ["ISTJ", "ISFJ", "INFJ", "INTJ", "ISTP", "ISFP", "INFP", "INTP", "ESTP", "ESFP", "ENFP", "ENTP", "ESTJ", "ESFJ", "ENFJ", "ENTJ"];
+        const mbtiIndex = (year + month + day) % 16;
+        const myMbti = mbtiList[mbtiIndex];
+
+        // 3. 결과 출력
+        document.getElementById('zodiacResult').innerHTML = `당신은 <b>${year}년생 ${zodiac}띠</b>입니다.`;
+        document.getElementById('mbtiResult').innerHTML = `타고난 기운은 <span class="mbti-tag">${myMbti}</span> 성향과 잘 맞습니다.`;
+        
+        // 간단한 조언
+        const advices = [
+            "오늘은 새로운 시작을 하기에 아주 좋은 기운이 서려 있습니다.",
+            "주변 사람들과의 소통에서 큰 행운을 발견하게 될 것입니다.",
+            "차분하게 자신을 돌아보는 시간이 필요한 날입니다.",
+            "오랫동안 고민하던 문제의 해결 실마리가 보일 것입니다."
+        ];
+        document.getElementById('advice').innerText = "💡 조언: " + advices[(month + day) % 4];
+
+        document.getElementById('result').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
